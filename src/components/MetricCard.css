@@ -1,0 +1,116 @@
+.metric-card {
+  background: linear-gradient(135deg, var(--card-bg) 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-color);
+}
+
+.metric-card.success::before {
+  background: var(--secondary-color);
+}
+
+.metric-card.warning::before {
+  background: var(--warning-color);
+}
+
+.metric-card.danger::before {
+  background: var(--danger-color);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(48, 95, 160, 0.1);
+  color: var(--primary-color);
+}
+
+.metric-card.success .metric-icon {
+  background: rgba(82, 196, 26, 0.1);
+  color: var(--secondary-color);
+}
+
+.metric-card.warning .metric-icon {
+  background: rgba(250, 140, 22, 0.1);
+  color: var(--warning-color);
+}
+
+.metric-card.danger .metric-icon {
+  background: rgba(245, 34, 45, 0.1);
+  color: var(--danger-color);
+}
+
+.metric-info {
+  flex: 1;
+}
+
+.metric-title {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.metric-unit {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.metric-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metric-change.positive {
+  color: var(--secondary-color);
+}
+
+.metric-change.negative {
+  color: var(--danger-color);
+}
+
+.metric-change.neutral {
+  color: var(--text-secondary);
+}

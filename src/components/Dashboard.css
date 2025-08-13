@@ -1,0 +1,531 @@
+/* React Grid Layout Styles */
+.react-grid-layout {
+  position: relative;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top;
+}
+
+.react-grid-item img {
+  pointer-events: none;
+  user-select: none;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform;
+}
+
+.react-grid-item.resizing {
+  opacity: 0.6;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+}
+
+.react-grid-item.dropping {
+  visibility: hidden;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: rgba(48, 95, 160, 0.2);
+  border: 2px dashed var(--primary-color);
+  border-radius: 8px;
+  opacity: 0.8;
+  transition-duration: 100ms;
+  z-index: 2;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+
+/* Đảm bảo buttons trong widgets có thể click được */
+.react-grid-item .widget-actions {
+  pointer-events: all;
+  z-index: 20;
+}
+
+.react-grid-item .widget-actions button {
+  pointer-events: all;
+}
+
+/* Ẩn tất cả resize handles vì chúng ta không cho phép resize */
+.react-grid-item > .react-resizable-handle {
+  display: none !important;
+}
+
+.react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+
+.dashboard {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header-left h2 {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dashboard-header-right {
+  display: flex;
+  gap: 12px;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--primary-color);
+  background-color: transparent;
+  color: var(--primary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.edit-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.add-widget-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--secondary-color);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.add-widget-btn:hover {
+  background-color: #389e0d;
+  border-color: #389e0d;
+}
+
+.edit-mode-banner {
+  background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+  color: var(--primary-color);
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--primary-color);
+  font-weight: 500;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* React Grid Layout Styles */
+.layout {
+  margin-bottom: 32px;
+}
+
+.grid-item {
+  background-color: transparent;
+  border-radius: 8px;
+}
+
+.grid-item .widget {
+  height: 100%;
+  margin: 0;
+}
+
+.grid-item .widget .widget-content {
+  height: calc(100% - 57px); /* Subtract header height */
+  overflow: hidden;
+}
+
+/* Override react-grid-layout default styles */
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNiIgaGVpZ2h0PSI2IiB2aWV3Qm94PSIwIDAgNiA2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPg0KPGRvdHMgZmlsbD0iIzk5OTk5OSIvPg0KPHN0eWxlPg0KZG90cyB7DQogIGZpbGw6ICM5OTk5OTk7DQp9DQo8L3N0eWxlPg0KPGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiLz4NCjxjaXJjbGUgY3g9IjUiIGN5PSIxIiByPSIxIi8+DQo8Y2lyY2xlIGN4PSIxIiBjeT0iNSIgcj0iMSIvPg0KPGNpcmNsZSBjeD0iNSIgY3k9IjUiIHI9IjEiLz4NCjwvc3ZnPg0K');
+  background-position: bottom right;
+  padding: 0 3px 3px 0;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  box-sizing: border-box;
+  cursor: se-resize;
+}
+
+.react-grid-placeholder {
+  background: rgba(48, 95, 160, 0.2);
+  border: 2px dashed var(--primary-color);
+  opacity: 0.2;
+  transition-duration: 100ms;
+  z-index: 2;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+  border-radius: 8px;
+}
+
+/* Add Widget Section */
+.add-widget-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Delete Widget Button */
+.delete-widget-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--danger-color);
+  background-color: var(--card-bg);
+  color: var(--danger-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.delete-widget-btn:hover {
+  background-color: var(--danger-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+.delete-widget-btn:active {
+  transform: scale(0.95);
+}
+
+/* Add Widget Placeholder */
+.add-widget-placeholder {
+  background-color: var(--card-bg);
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-widget-placeholder:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(48, 95, 160, 0.02);
+}
+
+.add-widget-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.add-widget-content svg {
+  color: var(--primary-color);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.add-widget-modal {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  min-width: 600px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close-modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-modal-btn:hover {
+  background-color: #f5f5f5;
+  color: var(--text-primary);
+}
+
+.modal-content {
+  padding: 24px;
+}
+
+.widget-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.widget-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: var(--card-bg);
+}
+
+.widget-type-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(48, 95, 160, 0.1);
+  transform: translateY(-2px);
+}
+
+.widget-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgba(48, 95, 160, 0.1);
+  color: var(--primary-color);
+}
+
+.widget-type-card span {
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Alerts List */
+.alerts-list {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-left: 4px solid var(--border-color);
+  border-radius: 0 8px 8px 0;
+  background-color: #f9f9f9;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.alert-item:hover {
+  background-color: #f0f0f0;
+}
+
+.alert-item.high {
+  border-left-color: var(--danger-color);
+  background-color: rgba(245, 34, 45, 0.05);
+}
+
+.alert-item.medium {
+  border-left-color: var(--warning-color);
+  background-color: rgba(250, 140, 22, 0.05);
+}
+
+.alert-item.low {
+  border-left-color: var(--text-secondary);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.alert-item.high .alert-icon {
+  background-color: rgba(245, 34, 45, 0.2);
+  color: var(--danger-color);
+}
+
+.alert-item.medium .alert-icon {
+  background-color: rgba(250, 140, 22, 0.2);
+  color: var(--warning-color);
+}
+
+.alert-item.low .alert-icon {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--text-secondary);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.alert-type {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.alert-device {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.alert-message {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.alert-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .charts-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .charts-grid,
+  .bottom-grid {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+}
